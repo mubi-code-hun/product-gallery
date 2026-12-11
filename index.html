@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Gallery</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f5f9;
+      color: #222;
+      min-height: 100vh;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    body.dark {
+      background: #151923;
+      color: #fff;
+    }
+
+    header {
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      color: #6c63ff;
+    }
+
+    button {
+      border: none;
+      background: #6c63ff;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5148db;
+      transform: scale(1.05);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container h1 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .container p {
+      color: #888;
+      margin-bottom: 40px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: transform 0.4s, box-shadow 0.4s;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    body.dark .card {
+      background: #242b3a;
+      color: white;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 15px 35px rgba(108,99,255,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 12px;
+      font-size: 21px;
+    }
+
+    .price {
+      color: #6c63ff;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .card-content button {
+      width: 100%;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #888;
+    }
+
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .container h1 {
+        font-size: 29px;
+      }
+
+      header {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>Product Gallery</h2>
+    <button id="themeToggle">🌙 Dark Mode</button>
+  </header>
+
+  <main class="container">
+    <h1>Explore Our Products</h1>
+    <p>Discover quality products selected just for you.</p>
+
+    <section class="gallery">
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1505740420928-5e560c06d30b?w=600"
+          alt="Wireless headphones">
+        <div class="card-content">
+          <h3>Wireless Headphones</h3>
+          <div class="price">$59.99</div>
+          <button onclick="showMessage('Wireless Headphones')">
+            View Product
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+          alt="Modern wristwatch">
+        <div class="card-content">
+          <h3>Modern Watch</h3>
+          <div class="price">$89.99</div>
+          <button onclick="showMessage('Modern Watch')">
+            View Product
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+          alt="Red sports sneakers">
+        <div class="card-content">
+          <h3>Sports Sneakers</h3>
+          <div class="price">$74.99</div>
+          <button onclick="showMessage('Sports Sneakers')">
+            View Product
+          </button>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Product Gallery. All Rights Reserved.
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      const isDark = document.body.classList.contains("dark");
+
+      themeToggle.textContent = isDark
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+    });
+
+    function showMessage(product) {
+      alert("You selected: " + product);
+    }
+  </script>
+
+</body>
+</html>
